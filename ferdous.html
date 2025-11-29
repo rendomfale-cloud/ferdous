@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Powerhouse</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      color: #333333;
+      background: #ffffff;
+    }
+  </style>
+</head>
+
+<body class="font-sans">
+
+<!-- ========================================================= -->
+<!--                     STICKY NAVIGATION                     -->
+<!-- ========================================================= -->
+<nav class="fixed top-0 left-0 w-full bg-white border-b z-50">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+    <div class="font-bold text-xl text-[#007FFF]">Prompt Powerhouse</div>
+    <div class="space-x-8 hidden md:block">
+      <a href="#workflows" class="hover:text-[#007FFF]">Operational Workflows</a>
+      <a href="#visual" class="hover:text-[#007FFF]">Visual Content Generation</a>
+      <a href="#platforms" class="hover:text-[#007FFF]">Platform Specifics</a>
+      <a href="#faq" class="hover:text-[#007FFF]">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<div class="h-20"></div> <!-- Spacer for sticky nav -->
+
+<!-- ========================================================= -->
+<!--                           HERO                             -->
+<!-- ========================================================= -->
+<section class="max-w-7xl mx-auto px-6 pt-20 pb-32 text-center">
+  <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+    Instantly Automate Your E-commerce Empire with AI Workflows.
+  </h1>
+  <p class="text-lg md:text-xl text-gray-600 mb-10">
+    Streamline operations. Eliminate busywork. Scale like a powerhouse.
+  </p>
+
+  <a href="#free-library"
+     class="inline-block bg-[#007FFF] text-white font-semibold px-8 py-4 rounded-lg text-lg shadow hover:bg-blue-600 transition">
+     Explore the Free Workflow Library
+  </a>
+</section>
+
+<!-- ========================================================= -->
+<!--                     CORE FEATURE SECTION                  -->
+<!-- ========================================================= -->
+<section class="bg-gray-50 py-24">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10 text-center">
+    
+    <div class="p-10 bg-white border rounded-xl shadow-sm">
+      <h3 class="text-2xl font-semibold mb-4">Eliminate Time Waste</h3>
+      <p class="text-gray-600">
+        Automate repetitive tasks, optimize workflow execution, and accelerate growth.
+      </p>
+    </div>
+
+    <div class="p-10 bg-white border rounded-xl shadow-sm">
+      <h3 class="text-2xl font-semibold mb-4">Expert-Level Compliance</h3>
+      <p class="text-gray-600">
+        Ensure all your processes follow best practices, platform rules, and industry standards.
+      </p>
+    </div>
+
+    <div class="p-10 bg-white border rounded-xl shadow-sm">
+      <h3 class="text-2xl font-semibold mb-4">Competitive Advantage</h3>
+      <p class="text-gray-600">
+        Stay ahead with elite automation strategies crafted for top-tier sellers.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================= -->
+<!--                FREE LIBRARY PLATFORM SELECTOR             -->
+<!-- ========================================================= -->
+<section id="free-library" class="max-w-7xl mx-auto px-6 py-28">
+  <h2 class="text-4xl font-bold text-center mb-4">
+    The Free AI Workflow Library
+  </h2>
+  <p class="text-center text-lg text-gray-600 mb-16">
+    Choose your platform to explore ready-to-use automation workflows.
+  </p>
+
+  <!-- 5 Platform Cards -->
+  <div id="platforms" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+
+    <!-- Amazon -->
+    <div onclick="loadLibrary('Amazon')"
+         class="cursor-pointer border p-10 text-center rounded-xl hover:shadow-lg transition">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
+           class="mx-auto h-12 mb-6" alt="Amazon Logo">
+      <h3 class="font-semibold text-lg">Amazon</h3>
+    </div>
+
+    <!-- Shopify -->
+    <div onclick="loadLibrary('Shopify')"
+         class="cursor-pointer border p-10 text-center rounded-xl hover:shadow-lg transition">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Shopify_logo_2018.svg"
+           class="mx-auto h-12 mb-6" alt="Shopify Logo">
+      <h3 class="font-semibold text-lg">Shopify</h3>
+    </div>
+
+    <!-- eBay -->
+    <div onclick="loadLibrary('eBay')"
+         class="cursor-pointer border p-10 text-center rounded-xl hover:shadow-lg transition">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg"
+           class="mx-auto h-12 mb-6" alt="eBay Logo">
+      <h3 class="font-semibold text-lg">eBay</h3>
+    </div>
+
+    <!-- Etsy -->
+    <div onclick="loadLibrary('Etsy')"
+         class="cursor-pointer border p-10 text-center rounded-xl hover:shadow-lg transition">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/45/Etsy_logo_lg_rgb.png"
+           class="mx-auto h-12 mb-6" alt="Etsy Logo">
+      <h3 class="font-semibold text-lg">Etsy</h3>
+    </div>
+
+    <!-- FAOE Placeholder: PP Logo -->
+    <div onclick="loadLibrary('FAOE')"
+         class="cursor-pointer border p-10 text-center rounded-xl hover:shadow-lg transition">
+      <div class="mx-auto h-12 w-12 flex items-center justify-center bg-[#007FFF] text-white rounded-md text-xl font-bold mb-6">
+        PP
+      </div>
+      <h3 class="font-semibold text-lg">FAOE</h3>
+    </div>
+
+  </div>
+
+  <!-- Dynamic Library Output -->
+  <div id="libraryDisplay" class="mt-20 hidden">
+    <h3 id="libraryTitle" class="text-3xl font-bold mb-6"></h3>
+
+    <!-- Sample Book Cards -->
+    <div class="grid md:grid-cols-3 gap-8 mb-16">
+      <div class="border p-6 rounded-xl shadow-sm">
+        <h4 class="font-semibold text-xl mb-3">Workflow Playbook #1</h4>
+        <p class="text-gray-600 mb-4">High-precision AI automation demo.</p>
+        <button onclick="attemptDownload()"
+                class="bg-[#007FFF] w-full text-white py-3 rounded-lg font-semibold hover:bg-blue-600">
+          View Book
+        </button>
+      </div>
+
+      <div class="border p-6 rounded-xl shadow-sm">
+        <h4 class="font-semibold text-xl mb-3">Workflow Playbook #2</h4>
+        <p class="text-gray-600 mb-4">Solve operational issues instantly.</p>
+        <button onclick="attemptDownload()"
+                class="bg-[#007FFF] w-full text-white py-3 rounded-lg font-semibold hover:bg-blue-600">
+          View Book
+        </button>
+      </div>
+
+      <div class="border p-6 rounded-xl shadow-sm">
+        <h4 class="font-semibold text-xl mb-3">Workflow Playbook #3</h4>
+        <p class="text-gray-600 mb-4">Accelerate your scaling efficiency.</p>
+        <button onclick="attemptDownload()"
+                class="bg-[#007FFF] w-full text-white py-3 rounded-lg font-semibold hover:bg-blue-600">
+          View Book
+        </button>
+      </div>
+    </div>
+
+    <!-- SIGNUP FORM OR DOWNLOAD BUTTON -->
+    <div id="signupSection" class="max-w-xl mx-auto text-center border p-10 rounded-xl shadow-md bg-white">
+      
+      <!-- Email Capture -->
+      <div id="emailForm">
+        <h4 class="text-2xl font-semibold mb-4">Get the Book Sent Straight to Your Inbox Right Now!</h4>
+        <input id="emailInput"
+               type="email"
+               placeholder="Enter your email"
+               class="w-full border rounded-lg px-4 py-3 mb-4" />
+        <button onclick="completeSignup()"
+                class="bg-[#007FFF] w-full text-white py-3 rounded-lg font-semibold hover:bg-blue-600">
+          Access Now
+        </button>
+      </div>
+
+      <!-- Instant Download -->
+      <div id="downloadButton" class="hidden">
+        <h4 class="text-2xl font-semibold mb-6">You're already signed up!</h4>
+        <button onclick="downloadFile()"
+                class="bg-green-600 w-full text-white py-3 rounded-lg font-semibold hover:bg-green-700">
+          Download Now (Full Access)
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================================================= -->
+<!--                            FAQ                             -->
+<!-- ========================================================= -->
+<section id="faq" class="bg-gray-50 py-28">
+  <div class="max-w-4xl mx-auto px-6">
+    <h2 class="text-4xl font-bold text-center mb-12">FAQ</h2>
+
+    <div class="space-y-8">
+      <div>
+        <h3 class="font-semibold text-xl mb-2">Is the library actually free?</h3>
+        <p class="text-gray-600">Yes — 100% free. No upsells are required to unlock the content.</p>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-xl mb-2">Why do I need to sign up?</h3>
+        <p class="text-gray-600">We email the workflows directly so you can store, save, and reuse them.</p>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-xl mb-2">Do you update the library?</h3>
+        <p class="text-gray-600">Yes — new workflow playbooks are added frequently.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= -->
+<!--                      FOOTER                                -->
+<!-- ========================================================= -->
+<footer class="border-t py-10 text-center text-gray-500">
+  © Prompt Powerhouse — All Rights Reserved
+</footer>
+
+<!-- ========================================================= -->
+<!--                JAVASCRIPT SIGNUP LOGIC                    -->
+<!-- ========================================================= -->
+<script>
+  const libraryDisplay = document.getElementById("libraryDisplay");
+  const libraryTitle = document.getElementById("libraryTitle");
+
+  const emailForm = document.getElementById("emailForm");
+  const downloadButton = document.getElementById("downloadButton");
+
+  function loadLibrary(platform) {
+    libraryDisplay.classList.remove("hidden");
+    libraryTitle.innerText = `${platform}: Problem-Solving Workflow Demos`;
+
+    checkSignupStatus();
+    window.scrollTo({ top: libraryDisplay.offsetTop - 80, behavior: "smooth" });
+  }
+
+  function checkSignupStatus() {
+    const signedUp = localStorage.getItem("pp_signedup");
+    if (signedUp === "true") {
+      emailForm.classList.add("hidden");
+      downloadButton.classList.remove("hidden");
+    } else {
+      emailForm.classList.remove("hidden");
+      downloadButton.classList.add("hidden");
+    }
+  }
+
+  function completeSignup() {
+    const email = document.getElementById("emailInput").value.trim();
+    if (!email) {
+      alert("Please enter a valid email.");
+      return;
+    }
+    // Simulate signup
+    localStorage.setItem("pp_signedup", "true");
+    checkSignupStatus();
+  }
+
+  function attemptDownload() {
+    checkSignupStatus();
+    if (localStorage.getItem("pp_signedup") === "true") {
+      downloadFile();
+    }
+  }
+
+  function downloadFile() {
+    alert("Download started! (Simulated)");
+  }
+</script>
+
+</body>
+</html>
